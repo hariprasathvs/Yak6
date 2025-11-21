@@ -1,0 +1,29 @@
+config:
+  vus: 10
+  duration: 30s
+  thresholds:
+    http_req_duration: ["p(95)<500"]
+    http_req_failed: ["rate<0.1"]
+
+scenarios:
+  - name: Get Homepage
+    method: GET
+    url: https://test.k6.io
+    sleep: 1s
+
+  - name: Post Data
+    method: POST
+    url: https://httpbin.org/post
+    headers:
+      Content-Type: application/json
+    body:
+      key: value
+      timestamp: "{{ $timestamp }}"
+    sleep: 2s
+
+  - name: Get API Data
+    method: GET
+    url: https://httpbin.org/json
+    params:
+      limit: 10
+    sleep: 1.5s
